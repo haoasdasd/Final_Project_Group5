@@ -1,171 +1,72 @@
-@import "tailwindcss";
-@plugin "tailwindcss-animate";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-/* =========
-   SHADCN TOKENS + BRAND COLOR
-   ========= */
 :root {
-  --radius: 0.625rem;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
 
-  /* nền + chữ */
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
 
-  /* card/popover */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-
-  /* BRAND PRIMARY (xanh enterprise) */
-  --primary: oklch(0.55 0.18 252);
-  --primary-foreground: oklch(0.985 0 0);
-
-  /* các màu phụ */
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-
-  /* viền/input/ring */
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* map token -> tailwind theme */
-@theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
-
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
 }
 
-/* =========
-   DARK MODE
-   ========= */
-.dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-
-  /* Primary giữ màu xanh, nhưng “đậm” hơn chút cho dark */
-  --primary: oklch(0.62 0.18 252);
-  --primary-foreground: oklch(0.985 0 0);
-
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-
-  --border: oklch(1 0 0 / 12%);
-  --input: oklch(1 0 0 / 16%);
-  --ring: oklch(0.556 0 0);
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
 }
 
-/* =========
-   BASE
-   ========= */
-@layer base {
-  *,
-  ::before,
-  ::after {
-    border-color: var(--border);
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
   }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--background);
-    color: var(--foreground);
+  a:hover {
+    color: #747bff;
   }
-}
-
-@keyframes snowFall {
-  from { transform: translateY(-10vh); }
-  to { transform: translateY(120vh); }
-}
-
-@keyframes rainFall {
-  from { transform: translateY(-10vh) rotate(12deg); }
-  to { transform: translateY(120vh) rotate(12deg); }
-}
-
-@keyframes windDrift {
-  from { transform: translateX(-10vw); }
-  to { transform: translateX(120vw); }
-}
-
-@keyframes heatPulse {
-  0%, 100% { transform: scale(1); filter: blur(2px); }
-  50% { transform: scale(1.03); filter: blur(3px); }
-}
-
-@keyframes heatShimmer {
-  0% { transform: translateX(-30%); }
-  100% { transform: translateX(30%); }
-}
-
-@keyframes tetFloat {
-  from { transform: translateY(-10vh) rotate(-6deg); }
-  to { transform: translateY(120vh) rotate(8deg); }
-}
-
-@keyframes leafFall {
-  from { transform: translateY(-10vh) rotate(0deg); }
-  to { transform: translateY(120vh) rotate(360deg); }
-}
-
-@keyframes santaFly {
-  0%   { transform: translateX(-25vw) translateY(0) scale(1); opacity: 0; }
-  8%   { opacity: 1; }
-  50%  { transform: translateX(55vw) translateY(-2vh) scale(1); }
-  100% { transform: translateX(130vw) translateY(0) scale(1); opacity: 0; }
+  button {
+    background-color: #f9f9f9;
+  }
 }
