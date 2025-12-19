@@ -6,6 +6,7 @@ import {
 
 import { AppLayout } from "@/components/layout/AppLayout"
 import SettingsAppearance from "@/components/layout/SettingsAppearance"
+import UserManagementPage from "./pages/UserManage"
 
 // Root layout
 const rootRoute = createRootRoute({
@@ -30,10 +31,10 @@ const tasksRoute = createRoute({
 const usersRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/users",
-  component: () => <div>Users</div>,
+  component: UserManagementPage,
 })
 
-// ✅ Settings (đã gắn UI thật)
+//  Settings (đã gắn UI thật)
 const settingsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/settings",
