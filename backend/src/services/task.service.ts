@@ -38,3 +38,17 @@ export const deleteTask = async (taskId: string) => {
   if (error) throw error;
   return { message: "Task deleted" };
 };
+
+export const getTaskStatsService = async () => {
+  const total = await supabase.from("tasks").select("*", { count: "exact", head: true });
+  const completed = await supabase.from("tasks").select("*", { count: "exact", head: true }).eq("status", "completed");
+  const processing = await supabase.from("tasks").select("*", { count: "exact", head: true }).eq("status", "processing");
+  const overdue = await supabase.from("tasks").select("*", { count: "exact", head: true }).eq("status", "overdue");
+
+  return {
+    total: total.count ?? 0,
+    completed: completed.count ?? 0,
+    processing: processing.count ?? 0,
+    overdue: overdue.count ?? 0
+  };
+};

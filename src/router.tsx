@@ -6,6 +6,8 @@ import {
 
 import { AppLayout } from "@/components/layout/AppLayout"
 import SettingsAppearance from "@/components/layout/SettingsAppearance"
+import DashboardPage from "@/pages/dashboard/DashboardPage"
+import LoginPage from "@/pages/auth/LoginPage"
 
 // Root layout
 const rootRoute = createRootRoute({
@@ -16,7 +18,7 @@ const rootRoute = createRootRoute({
 const dashboardRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/dashboard",
-  component: () => <div>Dashboard</div>,
+  component: DashboardPage,
 })
 
 // Tasks
@@ -33,11 +35,17 @@ const usersRoute = createRoute({
   component: () => <div>Users</div>,
 })
 
-// ✅ Settings (đã gắn UI thật)
+// Settings
 const settingsRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/settings",
   component: SettingsAppearance,
+})
+
+const loginRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/login",
+  component: LoginPage,
 })
 
 // Route tree
@@ -46,6 +54,7 @@ const routeTree = rootRoute.addChildren([
   tasksRoute,
   usersRoute,
   settingsRoute,
+  loginRoute
 ])
 
 export const router = createRouter({ routeTree })
